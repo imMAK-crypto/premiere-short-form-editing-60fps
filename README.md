@@ -34,3 +34,18 @@ Each folder holds one video and its audio, numbered in the same order as the Goo
 | `ameen/05/` | `05-video.MOV` (IMG_9580.MOV) | `05-audio.m4a` (Ameen #5.m4a) |
 
 Source: Google Drive folder "Xplico 1" > "Ameen".
+
+## 3. Reference video (`ref/`)
+
+| File | Frame rate | Notes |
+|---|---|---|
+| `ref/ref-30fps.mp4` | 30 fps | The original phone video (VID_20261215_095555_633.mp4), untouched. 1080 x 1920, HEVC, 39.7 s, 38.4 MB |
+| `ref/ref-45fps.mp4` | **45 fps, constant** | AV1 (SVT-AV1, preset 8, CRF 26), 1781 frames, 31.8 MB. Audio is the same AAC stream, copied untouched (identical checksum) |
+
+How the 45fps was made: every original frame is kept and every second frame is repeated (1-2-1-2 pattern), so nothing is invented, blurred or warped.
+
+Checked against the original, frame by frame:
+- PSNR: average 45.8 dB, worst frame 42.1 dB
+- SSIM: average 0.9888, worst frame 0.9788
+
+This is camera footage with fine detail, so it does not compress as cleanly as the tutorial above. Differences from the original are tiny and not visible by eye, but the file is not bit-identical. `ref/ref-30fps.mp4` is the exact original.
